@@ -88,16 +88,15 @@ Copy the public key to Openshift. You could call it `wercker`, but, it's a free 
 ![](https://4.bp.blogspot.com/-r7q46SKvBhc/V0VAaj2CO9I/AAAAAAAAAk4/DtimXb4PJoYjDDKaWeNHRjXOWjgCxotRwCLcB/s1600/Capture.PNG) 
 
 ## Step 5
+Create a new pipeline from the wercker settings for your app called `deploy-to-openshift` ( or whatever you ... blah, blah, blah ) and set the YML pipeline name as `deploy` (unless you changed it in the `wercker.yml` file ).
 
-Create a new Deploy target from the Wercker settings for your app called `openshift` ( or whatever you ... blah, blah, blah ) with auto deploy checked for `master` branch ( or... blah, blah, blah ).
+Since we are chaining this pipeline to the default `build` pipeline, we leave the Hook type to default.
 
-> I always forget to check auto-deploy, and then spend a few hours agonizing why i have to manually click deploy each time a build finishes.
-
-![](https://2.bp.blogspot.com/-yP6nidjh4m8/V0VDHu9h6pI/AAAAAAAAAlE/t-iuZmdukP8o4jdxRgIkKrlV9AaU8I2RwCLcB/s1600/Capture.PNG)
+![](https://2.bp.blogspot.com/-WC7CuWyTAxs/V0albbVGajI/AAAAAAAAAlk/2E5dPI4IQNcTrTBuAMxUXX-pM9UmenojACLcB/s1600/Capture.PNG)
 
 ## Step 6
 
-Add the Following environment variables to the Deploy Target.
+Add the Following environment variables to the `deploy-to-openshift` pipeline.
 
 * `OPENSHIFT_SSH_KEY` : It's an ssh key pair and yeah it's the one we created in `Step 4`
 * `OPENSHIFT_HOST` : The application url from openshift without `http://`. Copy the url with the `rhcloud.com` domain ( Even if you're using a custom domain ).   
@@ -106,10 +105,14 @@ Add the Following environment variables to the Deploy Target.
 * `EMAIL_ADDRESS` : Bitbucket email address.
 * `USER_NAME` : Bitbucket username.
 
-> Dont forget to click Save after adding all the variables, else they will all go away.
+![](https://1.bp.blogspot.com/-yDABnlwql2E/V0am2zf7kfI/AAAAAAAAAlw/184n-9fJfeIu83pi2sLElEC8UtLK1mTCACLcB/s1600/Capture.PNG)
 
-![](https://2.bp.blogspot.com/-LAfu8jvFwkQ/V0VI2FiIHRI/AAAAAAAAAlU/Ogfi_LpJpp0f5GZj8eHqoxB3w57WHnzuACLcB/s1600/Capture.PNG)
+## Step 7
 
-## In conclusion
+Chain the `deploy-to-openshift` pipeline to the `build` pipeline on the `master` branch ( or... blah blah blah ) in the workflow settings area for your app.
 
-There you go, with the above configuration, an openshift deployment will be triggered with every commit to the master branch.
+![](https://4.bp.blogspot.com/-rkeGA-CGu5s/V0ao_NeP5lI/AAAAAAAAAl8/0xusqDpFVNsQgu753Sup8gWbIT28GUrvACLcB/s1600/Capture.PNG)
+
+## Step 8
+
+Push a commit on the `master` to bitbucket and see your pipeline come to life!
