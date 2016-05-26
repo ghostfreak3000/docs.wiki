@@ -59,7 +59,7 @@ build:
           echo "npm version $(npm -v) running"
 
 deploy:
-  openshift:
+  steps:
     - add-ssh-key:
         keyname: OPENSHIFT_SSH_KEY
         host: $OPENSHIFT_HOST
