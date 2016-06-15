@@ -5,6 +5,7 @@
 ## Assumptions
 
 1. You know what you are doing.
+2. You have an Openshift, Bitbucket and Wercker Account
 
 ## Step 1 
 
