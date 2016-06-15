@@ -13,7 +13,7 @@ Put your source code on Bitbucket (This should be straight foward).
 > I'd suggest starting with a barebones nodejs cartridge, cloning the Openshift repo and pushing it to bitbucket first before putting in your custom code.
 
 ## Step 2 
-Configure wercker to pull the repo and build it.( Again, pretty straight foward ).
+Grant wercker access to the repo you would like built by creating a new application.( Again, pretty straight foward ).
 
 ## Step 3
 Add a `wercker.yml` file to the root of your project that configures how wercker will work with your project.Since we are working with nodejs, you could look at the [javascript getting started guide](http://devcenter.wercker.com/quickstarts/building/javascript.html).
